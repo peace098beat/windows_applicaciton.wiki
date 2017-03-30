@@ -18,3 +18,5 @@ https://www.microsoft.com/ja-jp/download/details.aspx?id=48146
 ###  Download	Type	Size (KB)
 * Python Tools for VS 2015
 * Python Tools for VS 2013
+* Sample Pack	VSIX	1606KB
+* Machine Learning Pack	VSIX	105KB

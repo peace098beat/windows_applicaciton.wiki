@@ -1,4 +1,3 @@
-# PTVS (Python Tools Visual Studio)
 
 
 

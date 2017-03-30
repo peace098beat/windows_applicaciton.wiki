@@ -12,8 +12,8 @@
 
 https://www.microsoft.com/ja-jp/download/details.aspx?id=48146
 
-## PTVS VS2013
-* [PTVS 2.2.2](https://github.com/Microsoft/PTVS/releases/v2.2.2)
+## VS2013へのインストール 
+* [PTVS 2.2.2](https://github.com/Microsoft/PTVS/releases/v2.2.2)ならVS2013用のmsiがある．
 
 ###  Download	Type	Size (KB)
 * Python Tools for VS 2015

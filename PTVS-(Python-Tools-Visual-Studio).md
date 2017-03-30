@@ -15,6 +15,45 @@
 
 ダウンロードしたIronPython 2.7を，新しいインタプリタに設定してあげる．
 
+C#のコンソールアプリケーションを立ち上げる．IronPython.dllとIronMath.dllを参照する．
+pythonファイルを作る．
+
+```
+using System;
+using IronPython.Hosting;
+namespace ConsoleApplication1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+
+            PythonEngine pe = new PythonEngine();
+
+            int length = 3;
+
+            pe.Globals.Add("Length", length);
+
+            String ScriptFilePath = @"E:\WindowsAppl\ConsoleApplication1\ipy_sample1.py";
+
+            pe.ExecuteFile(ScriptFilePath);
+
+            int ret = pe.EvaluateAs<int>("Length");
+
+
+        }
+    }
+}
+
+```
+
+```python
+
+Length = Length*10
+
+
+
+```
 
 #### (備忘録) VS2015ダウンロードURL
 https://www.microsoft.com/ja-jp/download/details.aspx?id=48146

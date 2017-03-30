@@ -11,8 +11,10 @@
 
 
 ## IronPythonを動かす
-IronPythonは2.7でしか動かない．
-Anacondaで2.7系の仮想環境を作るしかない．
+(間違い)IronPythonは2.7でしか動かない．Anacondaで2.7系の仮想環境を作るしかない
+
+ダウンロードしたIronPython 2.7を，新しいインタプリタに設定してあげる．
+
 
 #### (備忘録) VS2015ダウンロードURL
 https://www.microsoft.com/ja-jp/download/details.aspx?id=48146

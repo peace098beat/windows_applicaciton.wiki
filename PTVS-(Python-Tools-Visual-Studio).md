@@ -51,9 +51,10 @@ namespace ConsoleApplication1
 
 Length = Length*10
 
-
-
 ```
+## 参考
+* [C# から Iron Python を呼び出す。 1.0 と 2.0 で変わってる！](http://odashinsuke.hatenablog.com/entry/20090825/1251153985)
+
 
 #### (備忘録) VS2015ダウンロードURL
 https://www.microsoft.com/ja-jp/download/details.aspx?id=48146

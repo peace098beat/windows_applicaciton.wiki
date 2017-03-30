@@ -1,8 +1,6 @@
 # PTVS (Python Tools Visual Studio)
 
 
-* (備忘録) VS2015ダウンロードURL
-https://www.microsoft.com/ja-jp/download/details.aspx?id=48146
 
 ## VS2013へのインストール 
 * [PTVS 2.2.2](https://github.com/Microsoft/PTVS/releases/v2.2.2)のmsiを使ってインストール
@@ -12,3 +10,8 @@ https://www.microsoft.com/ja-jp/download/details.aspx?id=48146
 * Python Tools for VS 2013 <=これをダブルクリック
 * Sample Pack	VSIX	1606KB
 * Machine Learning Pack	VSIX	105KB
+
+
+
+#### (備忘録) VS2015ダウンロードURL
+https://www.microsoft.com/ja-jp/download/details.aspx?id=48146

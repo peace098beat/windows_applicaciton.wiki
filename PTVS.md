@@ -6,8 +6,15 @@
 
 
 (2017/3/30現在) VS2017ではPTVSは「まだ」対応してない．※プレビュー版では使えた
-現段階では，VS2015しか選択肢無し．
+現段階では，VS2015 or VS2013しか選択肢無し．
 
 # VS2015ダウンロード
 
 https://www.microsoft.com/ja-jp/download/details.aspx?id=48146
+
+## PTVS VS2013
+* [PTVS 2.2.2](https://github.com/Microsoft/PTVS/releases/v2.2.2)
+
+###  Download	Type	Size (KB)
+* Python Tools for VS 2015
+* Python Tools for VS 2013

@@ -2,7 +2,7 @@
 
 ![vs](http://ivystar.jp/uploads/2014/11/141114-VIsual-Studio.png)
 
-```
+```js
 > フォーマット（整形）
 Ctrl + K, Ctrl + D
 > コメントアウト（コメントにする）

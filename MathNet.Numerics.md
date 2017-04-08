@@ -114,7 +114,7 @@ namespace _WpfApplicationOpenTKTemplate1
 ```
 
 ### 線形代数テスト(MSTEST)
-```
+```cs
 /*
  * IKのユニットテスト
  * 

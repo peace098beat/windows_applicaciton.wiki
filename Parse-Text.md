@@ -1,8 +1,59 @@
 テキストをパースする．
 愚直にやるならTextParserを使う．
 
+## 
+```cs
+
+        private void openToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            //ストップウォッチを開始する
+            sw.Start();
+
+            // 圧力ファイルを開く
+            if (openFileDialog_pressure.ShowDialog() != DialogResult.OK) return;
 
 
+            // ファイル名描画
+            label1.Text = openFileDialog_pressure.FileName;
+
+            // Open CSV: http://stackoverflow.com/questions/18806757/parsing-csv-file-into-2d-array
+
+            string filePath = openFileDialog_pressure.FileName;
+            StreamReader sr = new StreamReader(filePath);
+            var lines = new List<string[]>();
+
+
+
+            while (!sr.EndOfStream)
+            {
+                string[] Line = sr.ReadLine().Split(null);
+
+                if (Line[0].StartsWith("BEGIN_DATA"))
+                {
+                    textBox1.Text = string.Format("BEGIN_DATA");
+
+                    while (true)
+                    {
+                        string[] DLine = sr.ReadLine().Split(null);
+                        if (DLine[0].StartsWith("END_DATA")) break;
+                        lines.Add(DLine);
+                    }
+                }
+            }
+
+            var data = lines.ToArray();
+
+
+            //ストップウォッチを止める
+            sw.Stop();
+            textBox1.Text = string.Format("{0}", sw.Elapsed);
+        }
+```
+
+## TextParser
+
+200000行のデータだと30秒かかった
 ```cs
 
         private void _openToolStripMenuItem_Click(object sender, EventArgs e)

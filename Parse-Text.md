@@ -53,13 +53,11 @@
 
 ## TextParser
 
-200000行のデータだと30秒かかった
+200000行のデータだと2秒かかった
 ```cs
 
-        private void _openToolStripMenuItem_Click(object sender, EventArgs e)
+        private void openToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
-
             // 圧力ファイルを開く
             if (openFileDialog_pressure.ShowDialog() == DialogResult.OK)
             {
@@ -77,13 +75,7 @@
                 parser.TextFieldType = FieldType.Delimited; // 区切られている
                 parser.SetDelimiters("\t"); // タブ区切り(TSVファイルの場合)
 
-                // バッファ
-                int number_of_points = 0;
-                int num_row = 0;
-                int num_channels = 8;
-                int count_data = 0;
-
-                double[][] mics = new double[num_channels][];
+                var lines = new List<string[]>();
 
                 //フラグ
                 string state = "";
@@ -91,12 +83,6 @@
                 // メインループ
                 while (parser.EndOfData == false)
                 {
-                    if (num_row % 1000 == 0)
-                    {
-                        label1.Text = num_row.ToString();
-                        // 随時処理
-                        Application.DoEvents();
-                    }
                     // 一行読み込む
                     string[] column = parser.ReadFields();
 
@@ -115,11 +101,7 @@
                     /*************************************************************/
                     else if (column[0].StartsWith("Number_of_points"))
                     {
-                        number_of_points = int.Parse(column[1]);
-
-                        // リスト初期化
-                        for (int i = 0; i < num_channels; i++) mics[i] = new double[number_of_points];
-
+                        int number_of_points = int.Parse(column[1]);
                         // もし行数が0以下ならエラー
                         if (number_of_points <= 0) { MessageBox.Show("圧力ファイルの行数が0です"); }
                         // ループ終了
@@ -131,19 +113,14 @@
                     /*************************************************************/
                     else if (state == "DATA")
                     {
-                        for (int i = 0; i < number_of_points; i++)
-                        {
-                            // 一行分をmics配列に格納
-                            for (int j = 0; j < num_channels; j++)
-                            {
-                                mics[j][i] = double.Parse(column[j]);
-                            }
-                        }
 
+                        // 一行読み込む
+                        string[] _column = parser.ReadFields();
+                        if (_column[0].StartsWith("END_DATA")) break;
+                        lines.Add(_column);
                     }
 
-                    num_row++; // 読み込んだ行数
-                    label2.Text = num_row.ToString();
+                    //label2.Text = num_row.ToString();
 
                     //// デバッグ表示
                     //for (int i = 0; i < column.Length; i++)
@@ -158,6 +135,8 @@
                     //Application.DoEvents();
                     //Thread.Sleep(0);
                 }
+
+                var data = lines.ToArray();
 
                 //ストップウォッチを止める
                 sw.Stop();

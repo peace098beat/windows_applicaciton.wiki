@@ -2,7 +2,7 @@
 愚直にやるならTextParserを使う．
 
 ## 
-2.33秒
+204,800行2.33秒
 ```cs
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)
@@ -54,7 +54,7 @@
 
 ## TextParser
 
-200000行のデータだと2.9秒かかった
+204,800行2.93秒
 ```cs
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)

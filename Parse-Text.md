@@ -2,6 +2,7 @@
 愚直にやるならTextParserを使う．
 
 ## 
+2.33秒
 ```cs
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)

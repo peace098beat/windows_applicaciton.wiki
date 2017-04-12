@@ -53,7 +53,7 @@
 
 ## TextParser
 
-200000行のデータだと2秒かかった
+200000行のデータだと2.9秒かかった
 ```cs
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)

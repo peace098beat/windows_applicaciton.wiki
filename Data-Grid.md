@@ -9,3 +9,16 @@
 
 * [DOBON.NET > プログラミング道 > .NET Tips > DataGridView](http://dobon.net/vb/dotnet/datagridview/index.html)
 安定のドボンネット
+
+```cs
+public Form1() 
+{ 
+    InitializeComponent(); 
+ 
+    // DataGridView にデータを追加 
+    this.dataGridView1.Rows.Add("削除", "山田　太郎", 28); 
+    this.dataGridView1.Rows.Add("削除", "鈴木　衛", 47); 
+    this.dataGridView1.Rows.Add("削除", "斉藤　花子", 32); 
+    this.dataGridView1.Rows.Add("削除", "田中　美恵", 50); 
+}
+```

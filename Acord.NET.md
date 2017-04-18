@@ -65,8 +65,12 @@ complexSignal.ForwardFourierTransform( );
 
 // Generate spectrogram
 complexSignal.ToBitmap(512,512);
+```
+
 However, if your signal is too lengthy, or if your signal is not yet in a power of two size, you can use a temporal window to slice your signal into smaller cuts, as shown below. In the example, an audio file is being read and its contents are being decoded and stored into a Signal object. Afterwards, an audio window is being used to cut the signal into smaller, power-of-two size signals which can then be transformed into the frequency (Fourier) domain.
 Copy
+
+```cs
 string fileName = "audio.wav";
 
 WaveDecoder sourceDecoder = new WaveDecoder(fileName);

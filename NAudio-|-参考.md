@@ -3,3 +3,37 @@
 >NAudioはマイクからの入力やスピーカーへの出力をキャプチャしてファイルに出力したりできます。
 そうです。録音ソフトを作成できます。今回は、ヘッドフォンやスピーカーへの出力をファイルに書き出すサンプルを作りました。
 
+## [【C#】PCのマイクで拾った音をPepperに送って再生させる【qi Framework】](http://www.baku-dreameater.net/archives/10441)
+>C#で声の入力を拾う方法ですが、音声出力のプログラムでもお世話になったNAudioは当然と言わんばかりに音声入力にも対応しているため、再びNAudioを使います。入力を拾うにはWaveInEventクラスを利用すればよく、使い方もそんなに複雑ではありません。例えばPCにマイク入力を入れ、そのままエコーバック的に出力する場合は次のようなコードを書きます。
+```cs
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+using (var waveIn = new WaveInEvent())
+{
+    waveIn.DataAvailable += (_, e) =>
+    {
+        //byte[]であるe.Bufferのうち先頭からe.BytesRecorded個が有効な録音データなので
+        //それを使って何かする
+    };
+    //音声の取得開始
+    waveIn.StartRecording();
+ 
+    //他の処理
+ 
+    //終了
+    waveIn.StopRecording();
+}

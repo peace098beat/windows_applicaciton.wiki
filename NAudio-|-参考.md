@@ -141,6 +141,77 @@ namespace NAudioDemo.Models
 WaveInEvent, DataAvailable, StartRecording, StopRecording
 
 ```cs
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+using System;
+using NAudio.Wave;
+using NAudio.CoreAudioApi;
+ 
+namespace NAudioEchoBack
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var mmDevice = new MMDeviceEnumerator().GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+ 
+            using (var waveIn = new WaveInEvent())
+            using (var wavPlayer = new WasapiOut(mmDevice, AudioClientShareMode.Shared, false, 300))
+            {
+                //フォーマットを入力側に合わせないと速度やらなんやらおかしくなるので注意！
+                var wavProvider = new BufferedWaveProvider(waveIn.WaveFormat);
+                //NOTE: うるさいと思ったらボリュームを絞る
+                //wavPlayer.Volume = 0.01f;
+                wavPlayer.Init(new VolumeWaveProvider16(wavProvider));
+                wavPlayer.Play();
+ 
+                waveIn.DataAvailable += (_, e) =>
+                {
+                    wavProvider.AddSamples(e.Buffer, 0, e.BytesRecorded);
+                };
+                waveIn.StartRecording();
+                Console.WriteLine("Press ENTER to quit...");
+                Console.ReadLine();
+                waveIn.StopRecording();
+            }
+            Console.WriteLine("Program ended successfully.");
+        }
+    }
+}
+
 using (var waveIn = new WaveInEvent())
 {
     waveIn.DataAvailable += (_, e) =>

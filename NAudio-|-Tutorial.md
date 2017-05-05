@@ -1,3 +1,5 @@
+
+
 ## Youtubeチュートリアル
 [C# Audio Tutorial 1 - Wave File with NAudio](https://www.youtube.com/watch?v=6XvWRzWzgNI&t=26s)  
 ```cs

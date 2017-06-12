@@ -9,7 +9,7 @@ public event EventHandler UpdateSignal;
 private void button_OK_Click(object sender, EventArgs e)
 {
     // 発行
-    this, EventArgs.Empty);
+    UpdateSignal(this, EventArgs.Empty);
 
     this.Close();
 }
